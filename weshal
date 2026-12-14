@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 
 require "json"
-require "./lib/certiclient"
+require_relative "lib/certiclient"
 
 unless File.exist?("certs.json")
   $stderr.puts "certs.json file not found!"
