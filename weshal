@@ -1,0 +1,29 @@
+#!/usr/bin/env ruby
+
+require "json"
+require "./lib/certiclient"
+
+unless File.exist?("certs.json")
+  $stderr.puts "certs.json file not found!"
+  exit 1
+end
+
+certs = JSON.load_file("certs.json")
+
+Certiclient.setup(certs["server"], certs["secret"])
+
+Dir.mkdir("certs") unless Dir.exist?("certs")
+
+certs["certs"].each do |cert|
+  bdl = Certiclient.renew(cert["common_name"],
+                          cert["names"] || [cert["common_name"]],
+                          cert["key_type"] || "EC")
+
+  puts bdl
+
+  if bdl.okay?
+    File.open("certs/#{bdl.common_name}.p12", ?w) do |f|
+      f.write(bdl.pkcs12)
+    end
+  end
+end

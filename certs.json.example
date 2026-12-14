@@ -1,0 +1,22 @@
+{
+  "server": "certifactorydev.york.ac.uk",
+  "secret": "my-super-duper-sekrit-api-key",
+  "certs": [
+    { "common_name": "example1.york.ac.uk" }
+    {
+      "common_name": "example2.york.ac.uk",
+      "names": [
+        "example2.york.ac.uk",
+        "example-with-sans.york.ac.uk"
+      ]
+    }
+    {
+      "common_name": "example3.york.ac.uk",
+      "names": [
+        "example3.york.ac.uk",
+        "example-with-key-type.york.ac.uk"
+      ],
+      "key_type": "EC"
+    }
+  ]
+}

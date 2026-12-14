@@ -1,0 +1,11 @@
+h1. Weshal
+
+p. Weshal is a terrible manual issuer that uses Certifactory as a backend. Simply configure your certificates and API details in @certs.json@ and run @weshal@. Run again to renew.
+
+h2. Certiclient
+
+p. Weshal is based on Certiclient, a client library for Certifactory.
+
+h2. YMMV
+
+p. Weshal comes with no warranty express or implied.
