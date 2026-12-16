@@ -1,5 +1,6 @@
 require "faraday"
 require "json"
+require "openssl"
 
 module Certiclient
   class Bundle
@@ -15,8 +16,8 @@ module Certiclient
       end
     end
 
-    attr_reader :status, :common_name, :names, :key,
-                :key_type, :cert, :chain, :pkcs12
+    attr_reader :status, :common_name, :names,
+                :key, :key_type, :cert, :chain
 
     def okay?
       @status == "ok"
@@ -27,6 +28,17 @@ module Certiclient
         "Valid bundle for #{@common_name}."
       else
         "Renew failed! Server gave reason:\n\t" + @reason
+      end
+    end
+
+    def pkcs12(pass = nil)
+      if pass.nil?
+        @pkcs12
+      else
+        OpenSSL::PKCS12.create(pass, @common_name,
+                               OpenSSL::PKey.read(@key),
+                               OpenSSL::X509::Certificate.new(@cert),
+                               @chain.scan(/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/m).map{|cert| OpenSSL::X509::Certificate.new(cert)}).to_der
       end
     end
   end

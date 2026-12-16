@@ -22,8 +22,9 @@ certs["certs"].each do |cert|
   puts bdl
 
   if bdl.okay?
+    shortname = bdl.common_name.split(?.)[0]
     File.open("certs/#{bdl.common_name}.p12", ?w) do |f|
-      f.write(bdl.pkcs12)
+      f.write(bdl.pkcs12(shortname))
     end
   end
 end
